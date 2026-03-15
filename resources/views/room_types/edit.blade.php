@@ -11,7 +11,7 @@
 </div>
 
 <div style="max-width:640px;">
-    <form method="POST" action="{{ isset($roomType) ? route('room-types.update', $roomType) : route('room-types.store') }}">
+    <form method="POST" action="{{ isset($roomType) ? route('room_types.update', $roomType) : route('room_types.store') }}">
         @csrf
         @if(isset($roomType)) @method('PUT') @endif
 

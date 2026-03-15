@@ -36,7 +36,7 @@
                     @endforeach
                 </select>
                 @error('room_type_id')<span class="form-error">{{ $message }}</span>@enderror
-                <a href="{{ route('room-types.index') }}" style="font-size:12px;color:var(--text-light);margin-top:5px;display:block;">Kelola tipe kamar →</a>
+                <a href="{{ route('room_types.index') }}" style="font-size:12px;color:var(--text-light);margin-top:5px;display:block;">Kelola tipe kamar →</a>
             </div>
 
             <div class="form-group">

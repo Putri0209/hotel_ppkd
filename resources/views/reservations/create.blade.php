@@ -34,7 +34,9 @@
                 <div class="form-group form-full">
                     <label class="form-label">Nama Lengkap <span class="required">*</span></label>
                     <input type="text" name="full_name" class="form-control" value="{{ old('full_name') }}"
-                        placeholder="Sesuai identitas resmi" required>
+                        placeholder="SESUAI IDENTITAS RESMI" required
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
                     @error('full_name')<span class="form-error">{{ $message }}</span>@enderror
                 </div>
 
@@ -53,7 +55,9 @@
                 <div class="form-group">
                     <label class="form-label">Nomor Identitas <span class="required">*</span></label>
                     <input type="text" name="id_number" class="form-control" value="{{ old('id_number') }}"
-                        placeholder="Nomor KTP / SIM / Paspor" required>
+                        placeholder="NOMOR KTP / SIM / PASPOR" required
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
                     @error('id_number')<span class="form-error">{{ $message }}</span>@enderror
                 </div>
 
@@ -73,13 +77,17 @@
 
                 <div class="form-group">
                     <label class="form-label">Kewarganegaraan</label>
-                    <input type="text" name="nationality" class="form-control" value="{{ old('nationality', 'Indonesia') }}">
+                    <input type="text" name="nationality" class="form-control" value="{{ old('nationality', 'INDONESIA') }}"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Nomor Telepon <span class="required">*</span></label>
                     <input type="tel" name="phone" class="form-control" value="{{ old('phone') }}"
-                        placeholder="08xx-xxxx-xxxx" required>
+                        placeholder="08XX-XXXX-XXXX" required
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
                     @error('phone')<span class="form-error">{{ $message }}</span>@enderror
                 </div>
 
@@ -91,17 +99,23 @@
 
                 <div class="form-group form-full">
                     <label class="form-label">Alamat</label>
-                    <textarea name="address" class="form-control" rows="2" placeholder="Alamat lengkap">{{ old('address') }}</textarea>
+                    <textarea name="address" class="form-control" rows="2" placeholder="ALAMAT LENGKAP"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">{{ old('address') }}</textarea>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Kota</label>
-                    <input type="text" name="city" class="form-control" value="{{ old('city') }}" placeholder="Kota">
+                    <input type="text" name="city" class="form-control" value="{{ old('city') }}" placeholder="KOTA"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Provinsi</label>
-                    <input type="text" name="province" class="form-control" value="{{ old('province') }}" placeholder="Provinsi">
+                    <input type="text" name="province" class="form-control" value="{{ old('province') }}" placeholder="PROVINSI"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
                 </div>
             </div>
         </div>
@@ -203,7 +217,9 @@
                 <div class="form-group form-full">
                     <label class="form-label">Permintaan Khusus</label>
                     <textarea name="special_requests" class="form-control" rows="2"
-                        placeholder="Contoh: kamar non-smoking, tempat tidur twin, dll.">{{ old('special_requests') }}</textarea>
+                        placeholder="CONTOH: KAMAR NON-SMOKING, TEMPAT TIDUR TWIN, DLL."
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">{{ old('special_requests') }}</textarea>
                 </div>
             </div>
         </div>
@@ -408,6 +424,103 @@
 
 @push('scripts')
 <script>
+// ── Payment Method Toggle ──────────────────────────────
+const methodColors = { cash: 'var(--sage)', transfer: 'var(--terracotta)', debit: '#6b7ec4' };
+
+function switchPaymentMethod(method) {
+    // Update card visual
+    document.querySelectorAll('.payment-method-card').forEach(card => {
+        const m = card.dataset.method;
+        if (m === method) {
+            card.style.borderColor = methodColors[m];
+            card.style.background  = m === 'cash' ? 'rgba(138,158,126,0.1)'
+                                   : m === 'transfer' ? 'rgba(193,122,90,0.1)'
+                                   : 'rgba(107,126,196,0.1)';
+            card.style.color = methodColors[m];
+        } else {
+            card.style.borderColor = 'var(--beige-mid)';
+            card.style.background  = '';
+            card.style.color       = 'var(--text-mid)';
+        }
+    });
+
+    // Show correct panel
+    document.querySelectorAll('.payment-panel').forEach(p => p.style.display = 'none');
+    const panel = document.getElementById('panel-' + method);
+    if (panel) {
+        panel.style.display = 'block';
+        if (method === 'debit') initSignatureCanvas();
+    }
+}
+
+// Bind radio + card click
+document.querySelectorAll('.payment-method-card').forEach(card => {
+    card.addEventListener('click', function() {
+        const method = this.dataset.method;
+        const radio = document.querySelector(`input[name="payment_method"][value="${method}"]`);
+        if (radio) radio.checked = true;
+        switchPaymentMethod(method);
+    });
+});
+
+// Init on page load (respect old() value)
+const initialMethod = '{{ old('payment_method', 'cash') }}';
+switchPaymentMethod(initialMethod || 'cash');
+
+// ── Signature Canvas ───────────────────────────────────
+let signatureInitialized = false;
+
+function initSignatureCanvas() {
+    if (signatureInitialized) return;
+    signatureInitialized = true;
+
+    const canvas = document.getElementById('signatureCanvas');
+    if (!canvas) return;
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = 80;
+
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth   = 1.8;
+    ctx.lineCap     = 'round';
+    ctx.lineJoin    = 'round';
+
+    let drawing = false;
+    let lastX = 0, lastY = 0;
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const src  = e.touches ? e.touches[0] : e;
+        return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+    }
+
+    function startDraw(e) { e.preventDefault(); drawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; }
+    function draw(e) {
+        if (!drawing) return; e.preventDefault();
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lastX = p.x; lastY = p.y;
+        document.getElementById('card_signature').value = canvas.toDataURL();
+    }
+    function stopDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown',  startDraw);
+    canvas.addEventListener('mousemove',  draw);
+    canvas.addEventListener('mouseup',    stopDraw);
+    canvas.addEventListener('mouseleave', stopDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove',  draw,      { passive: false });
+    canvas.addEventListener('touchend',   stopDraw);
+
+    document.getElementById('clearSignature').addEventListener('click', function() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        document.getElementById('card_signature').value = '';
+    });
+}
+
 // State
 let selectedRoom = null;
 @if($selectedRoom)
@@ -464,14 +577,34 @@ document.getElementById('btnCheck').addEventListener('click', async () => {
 
     if (!ci || !co) { alert('Isi tanggal check-in dan check-out terlebih dahulu.'); return; }
 
+    const btn = document.getElementById('btnCheck');
+    btn.textContent = '...';
+    btn.disabled = true;
+
     try {
         const params = new URLSearchParams({ check_in_date: ci, check_out_date: co });
         if (type) params.append('room_type_id', type);
 
-        const res  = await fetch(`/rooms/check-availability?${params}`, {
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        const res = await fetch(`/rooms/check-availability?${params}`, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            }
         });
-        const rooms = await res.json();
+
+        const data = await res.json();
+
+        // Handle validation error response
+        if (!res.ok) {
+            const msg = data.error || data.message || 'Terjadi kesalahan validasi.';
+            alert(msg);
+            btn.textContent = 'Cek';
+            btn.disabled = false;
+            return;
+        }
+
+        const rooms = data;
         const list  = document.getElementById('roomList');
         list.innerHTML = '';
 
@@ -494,10 +627,15 @@ document.getElementById('btnCheck').addEventListener('click', async () => {
             // Pre-fill dates
             if (ci) document.getElementById('check_in_date').value  = ci;
             if (co) document.getElementById('check_out_date').value = co;
+            updateSummary();
         }
         document.getElementById('availableRooms').style.display = 'block';
     } catch(e) {
-        alert('Gagal mengambil data kamar.');
+        console.error(e);
+        alert('Gagal terhubung ke server. Pastikan Anda sudah login dan coba lagi.');
+    } finally {
+        btn.textContent = 'Cek';
+        btn.disabled = false;
     }
 });
 

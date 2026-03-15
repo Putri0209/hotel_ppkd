@@ -39,10 +39,10 @@
                 @if($roomTypes->isEmpty())
                 <div style="margin-top:8px;padding:10px 14px;background:rgba(193,122,90,0.1);border-radius:8px;border:1px solid rgba(193,122,90,0.3);">
                     <p style="font-size:12.5px;color:var(--terracotta);">⚠ Belum ada tipe kamar.</p>
-                    <a href="{{ route('room-types.create') }}" style="font-size:12.5px;color:var(--terra-dark);font-weight:600;">+ Buat tipe kamar sekarang →</a>
+                    <a href="{{ route('room_types.create') }}" style="font-size:12.5px;color:var(--terra-dark);font-weight:600;">+ Buat tipe kamar sekarang →</a>
                 </div>
                 @else
-                <a href="{{ route('room-types.index') }}" style="font-size:12px;color:var(--text-light);margin-top:5px;display:block;">
+                <a href="{{ route('room_types.index') }}" style="font-size:12px;color:var(--text-light);margin-top:5px;display:block;">
                     Kelola tipe kamar →
                 </a>
                 @endif

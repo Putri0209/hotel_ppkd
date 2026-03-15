@@ -6,442 +6,333 @@
     <title>Reservation Confirmation — {{ $reservation->booking_code }}</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 11pt;
-            color: #1a1a1a;
-            background: #fff;
-        }
-
-        .page {
-            width: 210mm;
-            min-height: 297mm;
-            margin: 0 auto;
-            padding: 18mm 18mm 14mm 18mm;
-        }
+        body { font-family: 'Times New Roman', Times, serif; font-size: 11pt; color: #111; background: #fff; }
+        .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 16mm 20mm 14mm 20mm; }
 
         /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 10px;
-            padding-bottom: 6px;
+        .header { text-align: center; margin-bottom: 8px; }
+        .logo-circle {
+            width: 64px; height: 64px; border-radius: 50%;
+            border: 2.5px solid #1e3a6e;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 8pt; font-weight: bold; color: #1e3a6e;
+            text-align: center; line-height: 1.3; margin-bottom: 5px;
         }
-        .header img {
-            width: 62px;
-            height: 62px;
-            margin-bottom: 4px;
-        }
-        .header .hotel-logo-placeholder {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            border: 2px solid #2c4a8c;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 9pt;
-            color: #2c4a8c;
-            font-weight: bold;
-            margin-bottom: 6px;
-            text-align: center;
-            line-height: 1.2;
-        }
-        .header h1 {
-            font-size: 13pt;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: #1a1a1a;
-            margin-top: 4px;
-        }
+        .hotel-name { font-size: 13pt; font-weight: bold; letter-spacing: 2px; }
 
-        hr.header-line {
-            border: none;
-            border-top: 1.5px solid #333;
-            margin: 6px 0 10px 0;
-        }
+        /* Dividers */
+        .hr-thick { border: none; border-top: 1.5px solid #333; margin: 7px 0 10px; }
+        .hr-thin  { border: none; border-top: 1px solid #555;   margin: 7px 0 8px; }
 
-        /* Title */
-        .doc-title {
-            font-size: 11pt;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
+        /* Data table */
+        table.dt { width: 100%; border-collapse: collapse; }
+        table.dt td { padding: 2.5px 0; font-size: 10pt; vertical-align: top; }
+        table.dt td.lbl  { white-space: nowrap; padding-right: 4px; width: 155px; }
+        table.dt td.col  { width: 10px; padding-right: 6px; }
+        table.dt td.val  { border-bottom: 1px solid #bbb; }
+        table.dt td.val.plain { border-bottom: none; }
 
-        /* Section divider */
-        hr.section-line {
-            border: none;
-            border-top: 1px solid #555;
-            margin: 8px 0;
-        }
+        /* Two-column top area — pakai table agar tidak overflow */
+        .hdr-wrap { width: 100%; border-collapse: collapse; display: table; }
+        .hdr-left  { display: table-cell; vertical-align: top; width: 62%; padding-right: 10px; }
+        .hdr-right { display: table-cell; vertical-align: top; width: 38%; }
+        .hdr-right table.dt td.lbl { width: 45px; }
+        .hdr-right table.dt td.val { word-break: break-all; font-size: 9.5pt; }
 
-        /* Data rows */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 4px;
-        }
-        .data-table td {
-            padding: 2.5px 0;
-            vertical-align: top;
-            font-size: 10.5pt;
-        }
-        .data-table td.label {
-            width: 145px;
-            color: #1a1a1a;
-        }
-        .data-table td.colon {
-            width: 10px;
-            color: #1a1a1a;
-        }
-        .data-table td.value {
-            color: #1a1a1a;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 1px;
-        }
-        .data-table td.value.no-underline {
-            border-bottom: none;
-        }
+        /* Note text */
+        .note { font-size: 9.5pt; line-height: 1.65; margin: 6px 0 8px; }
 
-        /* Two-column layout */
-        .two-col {
-            display: flex;
-            gap: 20px;
-        }
-        .two-col .col-left  { flex: 1; }
-        .two-col .col-right { width: 180px; }
+        /* Policy */
+        .policy-ol { padding-left: 18px; font-size: 9.5pt; line-height: 1.8; }
 
-        /* Section heading */
-        .section-note {
-            font-size: 9.5pt;
-            color: #1a1a1a;
-            margin: 8px 0 6px 0;
-            line-height: 1.5;
+        /* Screen-only print buttons */
+        .print-bar {
+            position: fixed; bottom: 24px; right: 24px;
+            display: flex; gap: 10px; z-index: 99;
         }
-
-        /* Bank transfer area */
-        .bank-area {
-            margin: 6px 0 8px 0;
+        .btn-p {
+            background: #1e3a6e; color: #fff; border: none;
+            padding: 10px 22px; font-size: 13px; border-radius: 8px;
+            cursor: pointer; font-family: Arial, sans-serif;
+            box-shadow: 0 4px 14px rgba(0,0,0,.22);
         }
-
-        /* Credit card section */
-        .cc-title {
-            font-size: 10pt;
-            font-style: italic;
-            margin-bottom: 4px;
-        }
-
-        /* Cancellation policy */
-        .policy-title {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 10px 0 4px 0;
-        }
-        .policy-list {
-            padding-left: 20px;
-            font-size: 9.5pt;
-            line-height: 1.7;
-        }
-
-        /* Signature */
-        .signature-area {
-            margin-top: 20px;
-            text-align: right;
-            padding-right: 20px;
-        }
-        .signature-line {
-            display: inline-block;
-            width: 180px;
-            border-bottom: 1px solid #333;
-            margin-top: 40px;
-        }
-
-        /* Print button — hidden when printing */
-        .print-actions {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            display: flex;
-            gap: 10px;
-            z-index: 999;
-        }
-        .btn-print {
-            background: #2c4a8c;
-            color: white;
-            border: none;
-            padding: 10px 22px;
-            font-size: 13px;
-            border-radius: 8px;
-            cursor: pointer;
+        .btn-b {
+            background: #fff; color: #333; border: 1px solid #ccc;
+            padding: 10px 18px; font-size: 13px; border-radius: 8px;
+            text-decoration: none; display: inline-block;
             font-family: Arial, sans-serif;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.2);
-        }
-        .btn-back {
-            background: #fff;
-            color: #333;
-            border: 1px solid #ccc;
-            padding: 10px 20px;
-            font-size: 13px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: Arial, sans-serif;
-            text-decoration: none;
-            display: inline-block;
         }
 
         @media print {
-            .print-actions { display: none !important; }
-            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .page { margin: 0; padding: 14mm 16mm 10mm 16mm; width: 100%; }
+            .print-bar { display: none !important; }
+            .page { margin: 0; padding: 12mm 18mm 10mm 18mm; width: 100%; }
         }
     </style>
 </head>
 <body>
-
 <div class="page">
 
-    {{-- ===== HEADER ===== --}}
+    {{-- ═══ HEADER ═══ --}}
     <div class="header">
-        <div class="hotel-logo-placeholder">GRAND<br>SERENO</div>
-        <h1>GRAND SERENO HOTEL</h1>
-    </div>
-    <hr class="header-line">
+        <img src="{{asset('img/logo.jpeg')}}" alt="" width="120"><br>
+        <span class="hotel-name">PPKD HOTEL</span><br>
+    </div><br>
 
-    <div class="doc-title">Reservation Confirmation</div>
-    <hr class="section-line">
+    <p style="font-size:11pt;font-weight:bold;margin-bottom:10px;">Reservation Confirmation</p>
+    <hr class="hr-thin">
 
-    {{-- ===== SECTION 1: Booker Info ===== --}}
-    <div class="two-col">
-        <div class="col-left">
-            <table class="data-table">
+    {{-- ═══ SECTION 1 : To / Booker ═══ --}}
+    <div class="hdr-wrap">
+        <div class="hdr-left">
+            <table class="dt" style="margin-bottom:5px;">
                 <tr>
-                    <td class="label">To.</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ strtoupper($reservation->guest->full_name) }}</td>
+                    <td class="lbl">To.</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ strtoupper($reservation->guest->full_name) }}</td>
                 </tr>
-            </table>
-            <br>
-            <table class="data-table">
+            </table><br>
+            <table class="dt">
                 <tr>
-                    <td class="label">Company / Agent</td>
-                    <td class="colon">:</td>
-                    <td class="value">&nbsp;</td>
-                </tr>
-                <tr>
-                    <td class="label">Booking No.</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ $reservation->booking_code }}</td>
+                    <td class="lbl">Company / Agent</td>
+                    <td class="col">:</td>
+                    <td class="val">&nbsp;</td>
                 </tr>
                 <tr>
-                    <td class="label">Book By</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ strtoupper($reservation->receptionist->name) }}</td>
+                    <td class="lbl">Booking No.</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ $reservation->booking_code }}</td>
                 </tr>
                 <tr>
-                    <td class="label">Phone</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ $reservation->guest->phone }}</td>
+                    <td class="lbl">Book By</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ strtoupper($reservation->receptionist->name) }}</td>
                 </tr>
                 <tr>
-                    <td class="label">Email</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ $reservation->guest->email ?? '' }}</td>
+                    <td class="lbl">Phone</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ $reservation->guest->phone }}</td>
+                </tr>
+                <tr>
+                    <td class="lbl">Email</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ $reservation->guest->email ?? '' }}&nbsp;</td>
                 </tr>
             </table>
         </div>
-        <div class="col-right">
-            <table class="data-table">
-                <tr>
-                    <td class="label" style="width:55px;">Telp</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ $reservation->guest->phone }}</td>
+        <div class="hdr-right">
+            <table class="dt">
+                <tr style="height:45px;">
+                    <td class="lbl" colspan="3" style="border-bottom:none;"></td>
                 </tr>
                 <tr>
-                    <td class="label" style="width:55px;">Fax</td>
-                    <td class="colon">:</td>
-                    <td class="value">&nbsp;</td>
+                    <td class="lbl">Telp</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ $reservation->guest->phone }}</td>
                 </tr>
                 <tr>
-                    <td class="label" style="width:55px;">Email</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ $reservation->guest->email ?? '' }}</td>
+                    <td class="lbl">Fax</td>
+                    <td class="col">:</td>
+                    <td class="val">&nbsp;</td>
                 </tr>
                 <tr>
-                    <td class="label" style="width:55px;">Date</td>
-                    <td class="colon">:</td>
-                    <td class="value">{{ $reservation->created_at->format('d/m/Y') }}</td>
+                    <td class="lbl">Email</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ $reservation->guest->email ?? '' }}&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="lbl">Date</td>
+                    <td class="col">:</td>
+                    <td class="val">{{ $reservation->created_at->format('d/m/Y') }}</td>
                 </tr>
             </table>
         </div>
     </div>
+    <hr class="hr-thin">
 
-    <hr class="section-line">
-
-    {{-- ===== SECTION 2: Reservation Detail ===== --}}
-    <table class="data-table">
+    {{-- ═══ SECTION 2 : Reservation Detail ═══ --}}
+    <table class="dt">
         <tr>
-            <td class="label">First Name</td>
-            <td class="colon">:</td>
-            <td class="value">{{ strtoupper($reservation->guest->full_name) }}</td>
+            <td class="lbl">First Name</td>
+            <td class="col">:</td>
+            <td class="val">{{ strtoupper($reservation->guest->full_name) }}</td>
         </tr>
         <tr>
-            <td class="label">Arrival Date</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->check_in_date->format('d F Y') }}</td>
+            <td class="lbl">Arrival Date</td>
+            <td class="col">:</td>
+            <td class="val">{{ $reservation->check_in_date->format('d F Y') }}</td>
         </tr>
         <tr>
-            <td class="label">Departure Date</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->check_out_date->format('d F Y') }}</td>
+            <td class="lbl">Departure Date :</td>
+            <td class="col"></td>
+            <td class="val">{{ $reservation->check_out_date->format('d F Y') }}</td>
         </tr>
         <tr>
-            <td class="label">Total Night</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->total_nights }} Night(s)</td>
+            <td class="lbl">Total Night</td>
+            <td class="col">:</td>
+            <td class="val">{{ $reservation->total_nights }} Night(s)</td>
         </tr>
         <tr>
-            <td class="label">Room/Unit Type</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->room->roomType->name }} — Room No. {{ $reservation->room->room_number }}</td>
+            <td class="lbl">Room/Unit Type</td>
+            <td class="col">:</td>
+            <td class="val">{{ $reservation->room->roomType->name }} &nbsp;—&nbsp; Room No. {{ $reservation->room->room_number }}</td>
         </tr>
         <tr>
-            <td class="label">Person Pax</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->num_adults }} Adult(s){{ $reservation->num_children > 0 ? ', ' . $reservation->num_children . ' Child(ren)' : '' }}</td>
+            <td class="lbl">Person Pax</td>
+            <td class="col">:</td>
+            <td class="val">
+                {{ $reservation->num_adults }} Adult(s){{ $reservation->num_children > 0 ? ', '.$reservation->num_children.' Child(ren)' : '' }}
+            </td>
         </tr>
         <tr>
-            <td class="label">Room Rate Net</td>
-            <td class="colon">:</td>
-            <td class="value">Rp {{ number_format($reservation->room_rate, 0, ',', '.') }} / Night &nbsp;&nbsp;|&nbsp;&nbsp; Total : Rp {{ number_format($reservation->total_amount, 0, ',', '.') }}</td>
+            <td class="lbl">Room Rate Net :</td>
+            <td class="col"></td>
+            <td class="val">
+                Rp {{ number_format($reservation->room_rate, 0, ',', '.') }} / Night
+                &nbsp;&nbsp;&nbsp;
+                <strong>Total : Rp {{ number_format($reservation->total_amount, 0, ',', '.') }}</strong>
+            </td>
         </tr>
     </table>
+    <hr class="hr-thin">
 
-    <hr class="section-line">
-
-    {{-- ===== SECTION 3: Payment Note ===== --}}
-    <p class="section-note">
+    {{-- ═══ SECTION 3 : Payment note + Bank Transfer info ═══ --}}
+    <p class="note">
         Please guarantee this booking with credit card number with clear copy of the card both sides and card holder
         signature in the column provided the copy of credit card both sides should be faxed to hotel fax number.<br>
         Please settle your outstanding to or account:
     </p>
 
-    <div class="bank-area">
-        <table class="data-table">
-            <tr>
-                <td class="label" style="width:160px;">Bank Transfer</td>
-                <td class="colon"></td>
-                <td class="value no-underline"></td>
-            </tr>
-            <tr>
-                <td class="label">Mandiri Account</td>
-                <td class="colon">:</td>
-                <td class="value">&nbsp;</td>
-            </tr>
-            <tr>
-                <td class="label">Mandiri Name Account</td>
-                <td class="colon">:</td>
-                <td class="value">&nbsp;</td>
-            </tr>
-        </table>
-    </div>
-
-    <hr class="section-line">
-
-    {{-- ===== SECTION 4: Credit Card / Transfer Detail ===== --}}
-    @if($reservation->payment_method === 'transfer')
-    <p class="cc-title">Pembayaran via Bank Transfer:</p>
-    <table class="data-table">
+    <table class="dt" style="margin-bottom:8px;">
         <tr>
-            <td class="label">Bank</td>
-            <td class="colon">:</td>
-            <td class="value">Bank Mandiri</td>
+            <td class="lbl">Bank Transfer</td>
+            <td class="col"></td>
+            <td class="val plain"></td>
         </tr>
         <tr>
-            <td class="label">No. Rekening</td>
-            <td class="colon">:</td>
-            <td class="value">1234-5678-9012</td>
-        </tr>
-        <tr>
-            <td class="label">Atas Nama</td>
-            <td class="colon">:</td>
-            <td class="value">GRAND SERENO HOTEL</td>
-        </tr>
-        <tr>
-            <td class="label">Or by Bank Transfer to</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->bank_transfer_alt ?? '&nbsp;' }}</td>
-        </tr>
-    </table>
-    @else
-    <p class="cc-title">Reservation guaranteed by the following credit card:</p>
-    <table class="data-table">
-        <tr>
-            <td class="label">Card Number</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->card_number ?? '&nbsp;' }}</td>
-        </tr>
-        <tr>
-            <td class="label">Card holder name</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->card_holder_name ?? ($reservation->payment_method === 'debit' ? strtoupper($reservation->guest->full_name) : '&nbsp;') }}</td>
-        </tr>
-        <tr>
-            <td class="label">Card Type</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->card_type ?? '&nbsp;' }}</td>
-        </tr>
-        <tr>
-            <td class="label">Or by Bank Transfer to</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->bank_transfer_alt ?? '&nbsp;' }}</td>
-        </tr>
-        <tr>
-            <td class="label">Expired date/month/year</td>
-            <td class="colon">:</td>
-            <td class="value">{{ $reservation->card_expiry ?? '&nbsp;' }}</td>
-        </tr>
-        <tr>
-            <td class="label">Card holder signature</td>
-            <td class="colon">:</td>
-            <td class="value" style="padding:0;border-bottom:1px solid #ccc;">
-                @if($reservation->card_signature)
-                <img src="{{ $reservation->card_signature }}" style="height:36px;max-width:220px;display:block;">
-                @else
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <td class="lbl">Mandiri Account</td>
+            <td class="col">:</td>
+            {{-- Isi nomor rekening jika metode transfer --}}
+            <td class="val">
+                @if($reservation->payment_method === 'transfer')
+                    1234-5678-9012
                 @endif
+                &nbsp;
+            </td>
+        </tr>
+        <tr>
+            <td class="lbl">Mandiri Name Account</td>
+            <td class="col">:</td>
+            {{-- Isi nama rekening jika metode transfer --}}
+            <td class="val">
+                @if($reservation->payment_method === 'transfer')
+                    PPKD HOTEL
+                @endif
+                &nbsp;
             </td>
         </tr>
     </table>
+    <hr class="hr-thin">
+
+    {{-- ═══ SECTION 4 : Credit Card / Payment Detail (conditional) ═══ --}}
+    @if($reservation->payment_method === 'cash')
+        <p style="font-size:9.5pt;font-style:italic;margin-bottom:5px;">Reservation guaranteed by the following credit card:</p>
+        <table class="dt">
+            <tr><td class="lbl">Card Number</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Card holder name</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Card Type</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Or by Bank Transfer to</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Expired date/month/year</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr>
+                <td class="lbl">Card holder signature</td>
+                <td class="col">:</td>
+                <td class="val" style="height:44px;">&nbsp;</td>
+            </tr>
+        </table>
+
+    @elseif($reservation->payment_method === 'transfer')
+        {{-- Transfer: section credit card dikosongkan, info rekening sudah di atas --}}
+        <p style="font-size:9.5pt;font-style:italic;margin-bottom:5px;">Reservation guaranteed by the following credit card:</p>
+        <table class="dt">
+            <tr><td class="lbl">Card Number</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Card holder name</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Card Type</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Or by Bank Transfer to</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr><td class="lbl">Expired date/month/year</td><td class="col">:</td><td class="val">&nbsp;</td></tr>
+            <tr>
+                <td class="lbl">Card holder signature</td>
+                <td class="col">:</td>
+                <td class="val" style="height:44px;">&nbsp;</td>
+            </tr>
+        </table>
+
+    @else
+        {{-- Debit Card --}}
+        <p style="font-size:9.5pt;font-style:italic;margin-bottom:5px;">Reservation guaranteed by the following credit card:</p>
+        <table class="dt">
+            <tr>
+                <td class="lbl">Card Number</td>
+                <td class="col">:</td>
+                <td class="val">{{ $reservation->card_number ?? '' }}&nbsp;</td>
+            </tr>
+            <tr>
+                <td class="lbl">Card holder name</td>
+                <td class="col">:</td>
+                <td class="val">{{ $reservation->card_holder_name ?? strtoupper($reservation->guest->full_name) }}</td>
+            </tr>
+            <tr>
+                <td class="lbl">Card Type</td>
+                <td class="col">:</td>
+                <td class="val">{{ $reservation->card_type ?? '' }}&nbsp;</td>
+            </tr>
+            <tr>
+                <td class="lbl">Or by Bank Transfer to</td>
+                <td class="col">:</td>
+                <td class="val">{{ $reservation->bank_transfer_alt ?? '' }}&nbsp;</td>
+            </tr>
+            <tr>
+                <td class="lbl">Expired date/month/year</td>
+                <td class="col">:</td>
+                <td class="val">{{ $reservation->card_expiry ?? '' }}&nbsp;</td>
+            </tr>
+            <tr>
+                <td class="lbl">Card holder signature</td>
+                <td class="col">:</td>
+                <td class="val" style="height:44px; vertical-align:bottom; padding-bottom:2px;">
+                    @if($reservation->card_signature)
+                        <img src="{{ $reservation->card_signature }}" style="height:36px;max-width:220px;display:block;">
+                    @endif
+                </td>
+            </tr>
+        </table>
     @endif
+    <hr class="hr-thin">
 
-    <hr class="section-line">
-
-    {{-- ===== SECTION 5: Cancellation Policy ===== --}}
-    <p class="policy-title">Cancellation policy:</p>
-    <ol class="policy-list">
+    {{-- ═══ SECTION 5 : Cancellation Policy ═══ --}}
+    <p style="font-size:10pt;font-style:italic;margin-bottom:4px;">Cancellation policy:</p>
+    <ol class="policy-ol">
         <li>Please note that check in time is 02.00 pm and check out time 12.00 pm.</li>
         <li>All non guaranteed reservations will automatically be released on 6 pm.</li>
         <li>The Hotel will charge 1 night for guaranteed reservations that have not been canceling before the day of arrival. Please carefully note your cancellation number.</li>
     </ol>
 
     @if($reservation->special_requests)
-    <div style="margin-top:10px;font-size:9.5pt;">
-        <strong>Special Requests:</strong> {{ $reservation->special_requests }}
-    </div>
+    <p style="font-size:9.5pt;margin-top:8px;"><strong>Special Requests :</strong> {{ $reservation->special_requests }}</p>
     @endif
 
-    {{-- ===== SIGNATURE ===== --}}
-    <div class="signature-area">
-        <div class="signature-line"></div>
+    {{-- Signature line bottom-right --}}
+    <div style="margin-top:28px;text-align:right;padding-right:16px;">
+        <div style="display:inline-block;width:200px;text-align:center;">
+    <div style="border-bottom:1px solid #333;margin-top:52px;margin-bottom:6px;"></div>
+    <div style="font-size:10pt;">{{ strtoupper($reservation->guest->full_name) }}</div>
+</div>
     </div>
 
 </div>
 
-{{-- Print Actions --}}
-<div class="print-actions">
-    <a href="{{ route('reservations.show', $reservation) }}" class="btn-back">← Kembali</a>
-    <button onclick="window.print()" class="btn-print">🖨 Print / Save PDF</button>
+{{-- Screen-only buttons --}}
+<div class="print-bar">
+    <a href="{{ route('reservations.show', $reservation) }}" class="btn-b">← Kembali</a>
+    <button onclick="window.print()" class="btn-p">🖨&nbsp; Print / Save PDF</button>
 </div>
-
 </body>
 </html>
