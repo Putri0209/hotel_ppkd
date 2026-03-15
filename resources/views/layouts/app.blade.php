@@ -13,9 +13,13 @@
 
     {{-- Sidebar --}}
     <aside class="sidebar" id="sidebar">
+
         <div class="sidebar-brand">
-            <h1>🌿 Grand Sereno</h1>
-            <span>Hotel Management</span>
+            <div class="auth-logo">
+            <img src="{{asset('img/logo.jpeg')}}" alt="logo">
+            <h1>PPKD Hotel</h1>
+            <span>System Management Hotel</span>
+        </div>
         </div>
 
         <div class="sidebar-user">
@@ -49,15 +53,16 @@
                 </svg>
                 Kamar
             </a>
+
+
+            @if(auth()->user()->isAdmin())
+            <span class="nav-label">Admin</span>
             <a href="{{ route('room_types.index') }}" class="nav-item {{ request()->routeIs('room_types.*') ? 'active' : '' }}">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                 </svg>
                 Tipe Kamar
             </a>
-
-            @if(auth()->user()->isAdmin())
-            <span class="nav-label">Admin</span>
             <a href="{{ route('users.index') }}" class="nav-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -82,7 +87,6 @@
 
     {{-- Main Content --}}
     <main class="main-content">
-
         {{-- Flash Messages --}}
         @if(session('success'))
         <div class="alert alert-success">

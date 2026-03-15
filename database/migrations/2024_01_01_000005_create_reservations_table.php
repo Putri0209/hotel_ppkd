@@ -18,14 +18,14 @@ return new class extends Migration
             $table->date('check_out_date');
             $table->time('check_in_time')->nullable();
             $table->time('check_out_time')->nullable();
-            $table->integer('num_adults')->default(1);
-            $table->integer('num_children')->default(0);
+            $table->time('arrival_time')->nullable();
+            $table->integer('person')->default(1);
             $table->enum('purpose', ['leisure', 'business', 'family', 'honeymoon', 'other'])->default('leisure');
             $table->decimal('room_rate', 12, 2); // harga per malam saat booking
             $table->integer('total_nights');
             $table->decimal('total_amount', 12, 2);
             $table->decimal('deposit_amount', 12, 2)->default(0);
-            $table->enum('payment_method', ['cash', 'transfer', 'debit', 'credit', 'qris'])->nullable();
+            $table->enum('payment_method', ['cash', 'transfer', 'debit', 'credit'])->nullable();
             $table->enum('payment_status', ['unpaid', 'dp', 'paid'])->default('unpaid');
             $table->enum('status', ['confirmed', 'checked_in', 'checked_out', 'cancelled', 'no_show'])->default('confirmed');
             $table->text('special_requests')->nullable();
@@ -37,6 +37,10 @@ return new class extends Migration
             $table->string('card_expiry')->nullable();
             $table->string('bank_transfer_alt')->nullable();
             $table->text('card_signature')->nullable();
+            $table->string('deposit_box_number')->nullable();
+            $table->string('deposit_issued_by')->nullable();
+            $table->date('deposit_issued_date')->nullable();
+
             $table->timestamps();
         });
     }

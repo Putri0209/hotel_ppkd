@@ -19,8 +19,8 @@ class Guest extends Model
         'phone',
         'email',
         'address',
-        'city',
-        'province',
+        'profession',
+        'member',
     ];
 
     protected $casts = [
@@ -36,9 +36,7 @@ class Guest extends Model
     {
         return match ($this->id_type) {
             'ktp'    => 'KTP',
-            'sim'    => 'SIM',
             'paspor' => 'Paspor',
-            'kitas'  => 'KITAS',
             default  => strtoupper($this->id_type),
         };
     }

@@ -19,113 +19,15 @@
 
     {{-- LEFT COLUMN: Form --}}
     <div style="display:flex;flex-direction:column;gap:20px;">
-
-        {{-- SECTION 1: Data Tamu --}}
+        {{-- SECTION 1: Data Reservasi --}}
         <div class="card">
-            <div class="section-header">
-                <div class="section-icon terra">👤</div>
-                <div>
-                    <div class="section-title">Data Tamu</div>
-                    <div class="text-sm text-muted">Identitas dan informasi tamu</div>
-                </div>
-            </div>
-
-            <div class="form-grid">
-                <div class="form-group form-full">
-                    <label class="form-label">Nama Lengkap <span class="required">*</span></label>
-                    <input type="text" name="full_name" class="form-control" value="{{ old('full_name') }}"
-                        placeholder="SESUAI IDENTITAS RESMI" required
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">
-                    @error('full_name')<span class="form-error">{{ $message }}</span>@enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Jenis Identitas <span class="required">*</span></label>
-                    <select name="id_type" class="form-control" required>
-                        <option value="">-- Pilih --</option>
-                        <option value="ktp"    {{ old('id_type') == 'ktp'    ? 'selected' : '' }}>KTP</option>
-                        <option value="sim"    {{ old('id_type') == 'sim'    ? 'selected' : '' }}>SIM</option>
-                        <option value="paspor" {{ old('id_type') == 'paspor' ? 'selected' : '' }}>Paspor</option>
-                        <option value="kitas"  {{ old('id_type') == 'kitas'  ? 'selected' : '' }}>KITAS</option>
-                    </select>
-                    @error('id_type')<span class="form-error">{{ $message }}</span>@enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Nomor Identitas <span class="required">*</span></label>
-                    <input type="text" name="id_number" class="form-control" value="{{ old('id_number') }}"
-                        placeholder="NOMOR KTP / SIM / PASPOR" required
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">
-                    @error('id_number')<span class="form-error">{{ $message }}</span>@enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Jenis Kelamin</label>
-                    <select name="gender" class="form-control">
-                        <option value="">-- Pilih --</option>
-                        <option value="male"   {{ old('gender') == 'male'   ? 'selected' : '' }}>Laki-laki</option>
-                        <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Perempuan</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Tanggal Lahir</label>
-                    <input type="date" name="date_of_birth" class="form-control" value="{{ old('date_of_birth') }}">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Kewarganegaraan</label>
-                    <input type="text" name="nationality" class="form-control" value="{{ old('nationality', 'INDONESIA') }}"
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Nomor Telepon <span class="required">*</span></label>
-                    <input type="tel" name="phone" class="form-control" value="{{ old('phone') }}"
-                        placeholder="08XX-XXXX-XXXX" required
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">
-                    @error('phone')<span class="form-error">{{ $message }}</span>@enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" value="{{ old('email') }}"
-                        placeholder="email@contoh.com">
-                </div>
-
-                <div class="form-group form-full">
-                    <label class="form-label">Alamat</label>
-                    <textarea name="address" class="form-control" rows="2" placeholder="ALAMAT LENGKAP"
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">{{ old('address') }}</textarea>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Kota</label>
-                    <input type="text" name="city" class="form-control" value="{{ old('city') }}" placeholder="KOTA"
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Provinsi</label>
-                    <input type="text" name="province" class="form-control" value="{{ old('province') }}" placeholder="PROVINSI"
-                        style="text-transform:uppercase;"
-                        oninput="this.value=this.value.toUpperCase()">
-                </div>
-            </div>
-        </div>
-
-        {{-- SECTION 2: Data Reservasi --}}
-        <div class="card">
+             @if ($errors->any())
+                        <div class="alert alert-danger">{{ $errors->first() }}</div>
+                    @endif
             <div class="section-header">
                 <div class="section-icon sage">🛏</div>
                 <div>
-                    <div class="section-title">Detail Reservasi</div>
+                    <div class="section-title">Form Reservasi</div>
                     <div class="text-sm text-muted">Pilih kamar dan tanggal menginap</div>
                 </div>
             </div>
@@ -194,14 +96,15 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Jumlah Dewasa <span class="required">*</span></label>
-                    <input type="number" name="num_adults" class="form-control" value="{{ old('num_adults', 1) }}" min="1" max="10" required>
-                </div>
+    <label class="form-label">Waktu Kedatangan</label>
+    <input type="time" name="arrival_time" class="form-control" value="{{ old('arrival_time') }}">
+</div>
 
                 <div class="form-group">
-                    <label class="form-label">Jumlah Anak-anak</label>
-                    <input type="number" name="num_children" class="form-control" value="{{ old('num_children', 0) }}" min="0" max="10" required>
+                    <label class="form-label">Jumlah Orang <span class="required">*</span></label>
+                    <input type="number" name="person" class="form-control" value="{{ old('num_adults', 1) }}" min="1" max="10" required>
                 </div>
+
 
                 <div class="form-group form-full">
                     <label class="form-label">Tujuan Kedatangan</label>
@@ -223,6 +126,134 @@
                 </div>
             </div>
         </div>
+        {{-- SECTION 2: Data Tamu --}}
+        <div class="card">
+            <div class="section-header">
+                <div class="section-icon terra">👤</div>
+                <div>
+                    <div class="section-title">Data Tamu</div>
+                    <div class="text-sm text-muted">Identitas dan informasi tamu</div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" name="full_name" class="form-control" value="{{ old('full_name') }}"
+                        placeholder="SESUAI IDENTITAS RESMI" required
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                    @error('full_name')<span class="form-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pekerjaan <span class="required">*</span></label>
+                    <input type="text" name="profession" class="form-control" value="{{ old('full_name') }}"
+                        placeholder="INPUT PEKERJAAN TAMU"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                    @error('profession')<span class="form-error">{{ $message }}</span>@enderror
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Perusahaan <span class="required">*</span></label>
+                    <input type="text" name="company" class="form-control" value="{{ old('full_name') }}"
+                        placeholder="INPUT PERUSAHAAN"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                    @error('company')<span class="form-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Kebangsaan</label>
+                    <input type="text" name="nationality" class="form-control" value="{{ old('nationality') }}"
+                    placeholder="KEBANGSAAN"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Jenis Identitas <span class="required">*</span></label>
+                    <select name="id_type" class="form-control" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="ktp"    {{ old('id_type') == 'ktp'    ? 'selected' : '' }}>KTP</option>
+                        <option value="paspor" {{ old('id_type') == 'paspor' ? 'selected' : '' }}>Paspor</option>
+                    </select>
+                    @error('id_type')<span class="form-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nomor Identitas <span class="required">*</span></label>
+                    <input type="number" name="id_number" class="form-control" value="{{ old('id_number') }}"
+                        placeholder="NOMOR KTP / PASPOR" required
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                    @error('id_number')<span class="form-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Jenis Kelamin</label>
+                    <select name="gender" class="form-control">
+                        <option value="">-- Pilih --</option>
+                        <option value="male"   {{ old('gender') == 'male'   ? 'selected' : '' }}>Laki-laki</option>
+                        <option value="female" {{ old('gender') == 'female' ? 'selected' : '' }}>Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tanggal Lahir</label>
+                    <input type="date" name="date_of_birth" class="form-control" value="{{ old('date_of_birth') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nomor Telepon <span class="required">*</span></label>
+                    <input type="number" name="phone" class="form-control" value="{{ old('phone') }}"
+                        placeholder="08XX-XXXX-XXXX" required
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                    @error('phone')<span class="form-error">{{ $message }}</span>@enderror
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ old('email') }}"
+                        placeholder="email@contoh.com">
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">Alamat</label>
+                    <textarea name="address" class="form-control" placeholder="ALAMAT LENGKAP"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">{{ old('address') }}</textarea>
+                </div>
+
+                <div class="form-group form-full">
+                    <label class="form-label">No. Member</label>
+                    <input type="number" name="member" class="form-control" value="{{ old('member') }}" placeholder="NO. MEMBER (JIKA ADA)"
+                        style="text-transform:uppercase;"
+                        oninput="this.value=this.value.toUpperCase()">
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px; margin-top:15px;">
+    <div class="form-group">
+        <label class="form-label">No. Kotak Deposit</label>
+        <input type="number" name="deposit_box_number" class="form-control" value="{{ old('deposit_box_number') }}"
+            placeholder="NO. KOTAK DEPOSIT" style="text-transform:uppercase;"
+            oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <div class="form-group">
+        <label class="form-label">Dikeluarkan Oleh</label>
+        <input type="text" name="deposit_issued_by" class="form-control" value="{{ old('deposit_issued_by') }}"
+            placeholder="NAMA PETUGAS" style="text-transform:uppercase;"
+            oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <div class="form-group">
+        <label class="form-label">Tanggal</label>
+        <input type="date" name="deposit_issued_date" class="form-control" value="{{ old('deposit_issued_date') }}">
+    </div>
+</div>
+        </div>
+
+
 
         {{-- SECTION 3: Pembayaran --}}
         <div class="card">
@@ -276,7 +307,7 @@
                         <tr>
                             <td style="padding:4px 0;color:var(--text-light);">Atas Nama</td>
                             <td style="padding:4px 0;color:var(--text-light);">:</td>
-                            <td style="padding:4px 0;font-weight:600;color:var(--text-dark);">GRAND SERENO HOTEL</td>
+                            <td style="padding:4px 0;font-weight:600;color:var(--text-dark);">PPKD HOTEL</td>
                         </tr>
                     </table>
                     <p style="font-size:11.5px;color:var(--text-light);margin-top:10px;border-top:1px solid rgba(193,122,90,0.2);padding-top:8px;">
@@ -415,7 +446,7 @@
 
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--beige-mid);">
                 <p style="font-size:11.5px;color:var(--text-light);text-align:center;">Dicatat oleh: <strong>{{ auth()->user()->name }}</strong></p>
-                <p style="font-size:11px;color:var(--text-light);text-align:center;margin-top:3px;">{{ now()->format('d M Y, H:i') }}</p>
+                <p style="font-size:11px;color:var(--text-light);text-align:center;margin-top:3px;">{{ now()->setTimezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</p>
             </div>
         </div>
     </div>
@@ -609,7 +640,7 @@ document.getElementById('btnCheck').addEventListener('click', async () => {
         list.innerHTML = '';
 
         if (rooms.length === 0) {
-            list.innerHTML = '<p style="color:var(--text-light);font-size:13px;">Tidak ada kamar tersedia pada tanggal tersebut.</p>';
+            list.innerHTML = '<p style="color:var(--text-light);font-size:12px;white-space:nowrap;width:max-content;">Tidak ada kamar yang tersedia di tanggal tersebut.</p>';
         } else {
             rooms.forEach(room => {
                 const card = document.createElement('div');

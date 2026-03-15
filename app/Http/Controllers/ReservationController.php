@@ -59,14 +59,14 @@ class ReservationController extends Controller
             'phone'           => 'required|string|max:20',
             'email'           => 'nullable|email|max:255',
             'address'         => 'nullable|string',
-            'city'            => 'nullable|string',
-            'province'        => 'nullable|string',
+            'profession'            => 'nullable|string',
+            'member'        => 'nullable|string',
             // Data Reservasi
             'room_id'         => 'required|exists:rooms,id',
             'check_in_date'   => 'required|date',
             'check_out_date'  => 'required|date|after:check_in_date',
-            'num_adults'      => 'required|integer|min:1',
-            'num_children'    => 'required|integer|min:0',
+            'arrival_time'  => 'nullable|date_format:H:i',
+            'person'      => 'required|integer|min:1',
             'purpose'         => 'required|in:leisure,business,family,honeymoon,other',
             'deposit_amount'  => 'nullable|numeric|min:0',
             'payment_method'  => 'nullable|in:cash,transfer,debit,credit,qris',
@@ -79,6 +79,9 @@ class ReservationController extends Controller
             'card_expiry'      => 'nullable|string|max:7',
             'bank_transfer_alt'=> 'nullable|string|max:200',
             'card_signature'   => 'nullable|string',
+            'deposit_box_number'  => 'nullable|string|max:50',
+            'deposit_issued_by'   => 'nullable|string|max:100',
+            'deposit_issued_date' => 'nullable|date',
         ]);
 
         DB::transaction(function () use ($validated, $request) {
@@ -94,8 +97,8 @@ class ReservationController extends Controller
                     'phone'         => $validated['phone'],
                     'email'         => $validated['email'] ?? null,
                     'address'       => $validated['address'] ?? null,
-                    'city'          => $validated['city'] ?? null,
-                    'province'      => $validated['province'] ?? null,
+                    'profession'          => $validated['profession'] ?? null,
+                    'member'      => $validated['member'] ?? null,
                 ]
             );
 
@@ -112,8 +115,8 @@ class ReservationController extends Controller
                 'receptionist_id'  => Auth::id(),
                 'check_in_date'    => $validated['check_in_date'],
                 'check_out_date'   => $validated['check_out_date'],
-                'num_adults'       => $validated['num_adults'],
-                'num_children'     => $validated['num_children'],
+                'arrival_time'   => $validated['arrival_time'],
+                'person'       => $validated['person'],
                 'purpose'          => $validated['purpose'],
                 'room_rate'        => $rate,
                 'total_nights'     => $nights,
@@ -130,6 +133,9 @@ class ReservationController extends Controller
                 'card_expiry'      => $validated['card_expiry'] ?? null,
                 'bank_transfer_alt'=> $validated['bank_transfer_alt'] ?? null,
                 'card_signature'   => $validated['card_signature'] ?? null,
+                'deposit_box_number'  => $validated['deposit_box_number'] ?? null,
+                'deposit_issued_by'   => $validated['deposit_issued_by'] ?? null,
+                'deposit_issued_date' => $validated['deposit_issued_date'] ?? null,
             ]);
 
             // Update status kamar
@@ -162,7 +168,7 @@ class ReservationController extends Controller
     {
         $validated = $request->validate([
             'status'          => 'required|in:confirmed,checked_in,checked_out,cancelled,no_show',
-            'payment_method'  => 'nullable|in:cash,transfer,debit,credit,qris',
+            'payment_method'  => 'nullable|in:cash,transfer,debit,credit',
             'payment_status'  => 'required|in:unpaid,dp,paid',
             'deposit_amount'  => 'nullable|numeric|min:0',
             'check_in_time'   => 'nullable|date_format:H:i',
