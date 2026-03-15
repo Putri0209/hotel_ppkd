@@ -49,7 +49,6 @@
                         <option value="transfer" {{ $reservation->payment_method == 'transfer' ? 'selected' : '' }}>Transfer Bank</option>
                         <option value="debit"    {{ $reservation->payment_method == 'debit'    ? 'selected' : '' }}>Kartu Debit</option>
                         <option value="credit"   {{ $reservation->payment_method == 'credit'   ? 'selected' : '' }}>Kartu Kredit</option>
-                        <option value="qris"     {{ $reservation->payment_method == 'qris'     ? 'selected' : '' }}>QRIS</option>
                     </select>
                 </div>
 

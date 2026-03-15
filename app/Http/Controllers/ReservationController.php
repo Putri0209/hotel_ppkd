@@ -69,7 +69,7 @@ class ReservationController extends Controller
             'person'      => 'required|integer|min:1',
             'purpose'         => 'required|in:leisure,business,family,honeymoon,other',
             'deposit_amount'  => 'nullable|numeric|min:0',
-            'payment_method'  => 'nullable|in:cash,transfer,debit,credit,qris',
+            'payment_method'  => 'nullable|in:cash,transfer,debit,credit',
             'payment_status'  => 'required|in:unpaid,dp,paid',
             'special_requests'=> 'nullable|string',
             'notes'           => 'nullable|string',

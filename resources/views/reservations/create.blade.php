@@ -102,7 +102,7 @@
 
                 <div class="form-group">
                     <label class="form-label">Jumlah Orang <span class="required">*</span></label>
-                    <input type="number" name="person" class="form-control" value="{{ old('num_adults', 1) }}" min="1" max="10" required>
+                    <input type="number" name="person" class="form-control" value="{{ old('person', 1) }}" min="1" max="10" required>
                 </div>
 
 

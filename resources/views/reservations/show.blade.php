@@ -64,7 +64,7 @@
             </div>
             <div class="detail-item">
                 <span class="detail-label">Tamu</span>
-                <span class="detail-value">{{ $reservation->num_adults }} Dewasa, {{ $reservation->num_children }} Anak</span>
+                <span class="detail-value">{{ $reservation->person }} Orang</span>
             </div>
             <div class="detail-item">
                 <span class="detail-label">Tujuan</span>
@@ -108,7 +108,7 @@
                 <span class="detail-value">{{ $reservation->guest->email ?? '—' }}</span>
             </div>
             <div class="detail-item">
-                <span class="detail-label">Kewarganegaraan</span>
+                <span class="detail-label">Kebangsaan</span>
                 <span class="detail-value">{{ $reservation->guest->nationality }}</span>
             </div>
             <div class="detail-item">
