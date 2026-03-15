@@ -32,7 +32,7 @@
                 <tr>
                     <td class="lbl">Company / Agent</td>
                     <td class="col">:</td>
-                    <td class="val">{{ $reservation->company }}</td>
+                    <td class="val">{{ $reservation->guest->company }}</td>
                 </tr>
                 <tr>
                     <td class="lbl">Booking No.</td>

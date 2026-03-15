@@ -20,6 +20,7 @@ class Guest extends Model
         'email',
         'address',
         'profession',
+        'company',
         'member',
     ];
 

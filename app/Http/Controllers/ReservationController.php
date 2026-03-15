@@ -60,6 +60,7 @@ class ReservationController extends Controller
             'email'           => 'nullable|email|max:255',
             'address'         => 'nullable|string',
             'profession'            => 'nullable|string',
+            'company'            => 'nullable|string',
             'member'        => 'nullable|string',
             // Data Reservasi
             'room_id'         => 'required|exists:rooms,id',
@@ -98,6 +99,7 @@ class ReservationController extends Controller
                     'email'         => $validated['email'] ?? null,
                     'address'       => $validated['address'] ?? null,
                     'profession'          => $validated['profession'] ?? null,
+                    'company'          => $validated['company'] ?? null,
                     'member'      => $validated['member'] ?? null,
                 ]
             );
