@@ -96,6 +96,10 @@
                 <span class="detail-value">{{ $reservation->guest->full_name }}</span>
             </div>
             <div class="detail-item">
+                <span class="detail-label">Pekerjaan</span>
+                <span class="detail-value">{{ $reservation->guest->profession ?? '—' }}</span>
+            </div>
+            <div class="detail-item">
                 <span class="detail-label">{{ $reservation->guest->id_type_label }}</span>
                 <span class="detail-value">{{ $reservation->guest->id_number }}</span>
             </div>
@@ -110,10 +114,6 @@
             <div class="detail-item">
                 <span class="detail-label">Kebangsaan</span>
                 <span class="detail-value">{{ $reservation->guest->nationality }}</span>
-            </div>
-            <div class="detail-item">
-                <span class="detail-label">Kota</span>
-                <span class="detail-value">{{ $reservation->guest->city ?? '—' }}</span>
             </div>
         </div>
         @if($reservation->guest->address)
